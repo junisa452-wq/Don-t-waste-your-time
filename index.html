@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="Learn practical tech skills by building real projects with LearnBuild.">
+    <title>LearnBuild — Make progress, build things</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="offline-auth.js" defer></script>
+    <script src="study-notes.js" defer></script>
+    <script src="course-catalog.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="LearnBuild home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>learn<span class="brand-light">build</span></span>
+        </a>
+
+        <div class="sidebar-label">Workspace</div>
+        <nav class="primary-nav">
+          <button class="nav-link active" type="button" data-view="home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-link" type="button" data-view="learn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg>
+            <span>Explore courses</span>
+          </button>
+          <button class="nav-link" type="button" data-view="saved">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+            <span>Saved courses</span>
+          </button>
+          <button class="nav-link" type="button" data-view="projects">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2h5A2.5 2.5 0 0 1 20 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M9 13h6m-3-3v6"/></svg>
+            <span>Projects</span>
+            <span class="nav-count">2</span>
+          </button>
+          <button class="nav-link" type="button" data-view="portfolio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 17 4-4 3 3 2-2 5 4"/></svg>
+            <span>My portfolio</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-label learning-label">My learning</div>
+        <div class="learning-shortcut">
+          <span class="shortcut-dot"></span>
+          <span><strong>Choose a course</strong><small>Your progress will appear here</small></span>
+          <span class="shortcut-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-spark" aria-hidden="true">✳</span>
+            <strong>Keep going.</strong>
+            <p>Small steps add up to big things.</p>
+            <button type="button" class="text-button" data-view-link="learn">Find your next step <span aria-hidden="true">→</span></button>
+          </div>
+          <button class="profile-button" type="button" aria-label="Open portfolio profile">
+            <span class="avatar avatar-small">LB</span>
+            <span class="profile-copy"><strong>Learner</strong><small>Student account</small></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="global-search" type="search" placeholder="Search courses..." aria-label="Search courses">
+              <kbd>/</kbd>
+            </label>
+            <button class="button button-outline account-action" id="account-action" type="button" hidden>Sign in</button>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <button class="avatar avatar-top" type="button" aria-label="Open portfolio profile">LB</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <div class="offline-notice" id="offline-notice" role="status" hidden>
+            Offline account: enrollment and progress stay in this browser and will not sync to a server account. Project and portfolio sharing need the database connection.
+          </div>
+          <section class="view-panel active" id="view-home" aria-labelledby="welcome-title">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="live-dot"></span> <span id="today-date"></span></p>
+                <h1 id="welcome-title">Your next build starts here <span class="wave" aria-hidden="true">✳</span></h1>
+                <p class="welcome-subtitle">A little progress today goes a long way. Ready to build?</p>
+              </div>
+              <button class="button button-outline" type="button" data-view-link="paths"><span class="button-plus">＋</span> Explore learning paths</button>
+            </div>
+
+            <section class="feature-card" aria-labelledby="feature-title">
+              <div class="feature-copy">
+                <div class="feature-tag"><span class="tag-spark">✳</span> YOUR NEXT STEP</div>
+                <h2 id="feature-title">Choose your first course</h2>
+                <p>Start with a practical path and build your skills one lesson at a time.</p>
+                <div class="feature-meta">
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Flexible pace</span>
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg> Practical skills</span>
+                </div>
+                <button class="button button-lime" type="button" data-view-link="learn">Continue learning <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="feature-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <div class="code-window">
+                  <div class="window-top"><i></i><i></i><i></i><span>my-first-site.html</span></div>
+                  <div class="code-lines">
+                    <span><b>01</b><em class="code-purple">&lt;main&gt;</em></span>
+                    <span><b>02</b><em class="code-yellow">&nbsp;&nbsp;&lt;h1&gt;</em><em class="code-white">Hello, world!</em><em class="code-yellow">&lt;/h1&gt;</em></span>
+                    <span><b>03</b><em class="code-green">&nbsp;&nbsp;&lt;p&gt;</em><em class="code-white">I made this.</em><em class="code-green">&lt;/p&gt;</em></span>
+                    <span><b>04</b><em class="code-purple">&lt;/main&gt;</em></span>
+                    <span><b>05</b><em class="cursor-block"></em></span>
+                  </div>
+                </div>
+                <div class="floating-badge badge-html"><span>&lt;/&gt;</span><strong>HTML</strong></div>
+                <div class="floating-badge badge-css"><span>✦</span><strong>CSS</strong></div>
+                <div class="art-caption"><span class="caption-line"></span> YOUR IDEAS, IN CODE</div>
+              </div>
+              <div class="feature-progress">
+                <div class="progress-label"><span>LEARNING PROGRESS</span><strong><span id="path-progress">0</span>%</strong></div>
+                <div class="progress-track"><span id="path-progress-bar" style="width:0%"></span></div>
+                <span class="progress-foot">Enroll in a course to begin</span>
+              </div>
+            </section>
+
+            <section class="stats-grid" aria-label="Your learning at a glance">
+              <article class="stat-card">
+                <div class="stat-icon stat-icon-lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M3 12h3m12 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="5"/></svg></div>
+                <div><p class="stat-label">LEARNING TIME</p><div class="stat-value">0.0 <span>hrs</span></div><p class="stat-note">From completed lessons</p></div>
+                <div class="mini-chart" aria-label="Learning activity trend"><i style="height:25%"></i><i style="height:42%"></i><i style="height:30%"></i><i style="height:62%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:94%"></i></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon stat-icon-lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l1 3h3v15H4V6h3z"/><path d="M9 3v5h6V3m-7 12 2 2 5-5"/></svg></div>
+                <div><p class="stat-label">LESSONS DONE</p><div class="stat-value">0 <span>/ 0</span></div><p class="stat-note">Across 0 courses</p></div>
+                <div class="stat-ring" aria-label="0 percent complete"><span>0<small>%</small></span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon stat-icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8"/></svg></div>
+                <div><p class="stat-label">SAVED FOR LATER</p><div class="stat-value">0 <span>items</span></div><p class="stat-note">Pick up where you left off</p></div>
+                <button class="round-arrow" type="button" data-view-link="saved" aria-label="View saved items">↗</button>
+              </article>
+            </section>
+
+            <section class="lower-grid">
+              <div class="section-block continue-block">
+                <div class="section-heading">
+                  <div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Continue learning</h2></div>
+                  <button class="subtle-link" type="button" data-view-link="learn">View all courses <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="course-list"></div>
+              </div>
+              <aside class="section-block activity-block">
+                <div class="section-heading">
+                  <div><p class="eyebrow">YOUR MOMENTUM</p><h2>This week</h2></div>
+                  <button class="more-button" type="button" aria-label="More activity options">···</button>
+                </div>
+                <div class="week-summary"><strong>0 <span>days active</span></strong><span class="week-goal">Weekly goal <b>0/5</b></span></div>
+                <div class="week-bars" id="week-bars" aria-label="Activity from Monday to Sunday"></div>
+                <div class="activity-foot"><span class="activity-dot"></span> Complete a lesson to start tracking activity.</div>
+              </aside>
+            </section>
+          </section>
+
+          <section class="view-panel" id="view-paths" aria-labelledby="paths-title" hidden>
+            <div class="page-heading"><div><p class="eyebrow">CHOOSE A DIRECTION</p><h1 id="paths-title">Learning paths</h1><p class="welcome-subtitle">A guided sequence of courses that takes you from foundations to a finished project.</p></div></div>
+            <div class="catalog-grid" id="paths-grid"></div>
+          </section>
+
+          <section class="view-panel" id="view-learn" aria-labelledby="learn-title" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow">A GOOD PLACE TO START</p><h1 id="learn-title">Find your next skill</h1><p class="welcome-subtitle">Explore practical courses made to help you learn by building.</p></div>
+            </div>
+            <div class="filter-row" role="group" aria-label="Filter courses">
+              <button class="filter-chip selected" type="button" data-filter="all" aria-pressed="true">All courses <span>6</span></button>
+              <button class="filter-chip" type="button" data-filter="web" aria-pressed="false">Web development</button>
+              <button class="filter-chip" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+              <button class="filter-chip" type="button" data-filter="data" aria-pressed="false">Data &amp; AI</button>
+              <label class="level-select">Level
+                <select id="level-filter" aria-label="Filter by level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option></select>
+              </label>
+            </div>
+            <div class="catalog-grid" id="catalog-grid"></div>
+            <p class="empty-state" id="empty-state" hidden>No courses match those filters. Try another topic or level.</p>
+          </section>
+
+          <section class="view-panel" id="view-course" aria-labelledby="course-page-title" hidden>
+            <div id="course-detail"></div>
+          </section>
+
+          <section class="view-panel" id="view-saved" aria-labelledby="saved-title" hidden>
+            <div class="page-heading"><div><p class="eyebrow">KEEP A SHORTLIST</p><h1 id="saved-title">Saved courses</h1><p class="welcome-subtitle">A quiet place for the things you want to learn next.</p></div></div>
+            <div class="course-list" id="saved-list"></div>
+            <p class="empty-state" id="saved-empty" hidden>You have no saved courses yet. Browse the catalog and bookmark a course to keep it here.</p>
+          </section>
+
+          <section class="view-panel" id="view-lesson" aria-labelledby="lesson-page-title" hidden>
+            <div id="lesson-detail"></div>
+          </section>
+
+          <section class="view-panel" id="view-projects" aria-labelledby="projects-title" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow">LEARN BY MAKING</p><h1 id="projects-title">Projects in progress</h1><p class="welcome-subtitle">The best way to learn is to make something of your own.</p></div>
+              <button class="button button-dark" type="button" data-view-link="learn">Explore project courses <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="project-grid" id="projects-grid"></div>
+          </section>
+
+          <section class="view-panel" id="view-portfolio" aria-labelledby="portfolio-title" hidden>
+            <div class="portfolio-header">
+              <div><p class="eyebrow">YOUR WORK, YOUR STORY</p><h1 id="portfolio-title">My portfolio</h1><p class="welcome-subtitle">A collection of things you’ve learned by making.</p></div>
+              <button class="button button-dark" type="button" data-add-project>＋ Add a project</button>
+            </div>
+            <div class="portfolio-profile" id="portfolio-profile"></div>
+            <div class="profile-editor" id="profile-editor" hidden></div>
+            <div class="portfolio-toolbar"><h2>My projects <span id="portfolio-project-count">0</span></h2><button class="sort-button" type="button">Recently updated <span>⌄</span></button></div>
+            <div class="portfolio-grid" id="portfolio-grid"></div>
+            <p class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your portfolio is private. You decide what to share and when.</p>
+          </section>
+
+          <section class="view-panel" id="view-public-portfolio" aria-labelledby="public-portfolio-title" hidden>
+            <div class="portfolio-header">
+              <div><p class="eyebrow">LEARNBUILD PORTFOLIO</p><h1 id="public-portfolio-title">Learner portfolio</h1><p class="welcome-subtitle" id="public-portfolio-description"></p></div>
+            </div>
+            <div class="portfolio-grid" id="public-portfolio-items"></div>
+            <p class="empty-state" id="public-portfolio-empty" hidden>This learner has not shared any projects yet.</p>
+          </section>
+          <footer class="site-contact" aria-label="Contact">
+            <a class="contact-link contact-email" href="mailto:junisa452@gmail.com">
+              <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+              <span>junisa452@gmail.com</span>
+            </a>
+            <a class="contact-link contact-whatsapp" href="https://wa.me/23272772217" target="_blank" rel="noopener noreferrer">
+              <svg class="contact-icon whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.4 11.7a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.3-5A8.4 8.4 0 1 1 20.4 11.7Z"></path>
+                <path d="M8.3 7.8c-.3.5-.6 1.2-.2 2.2.8 2.2 3.2 4.5 5.4 5.4 1 .4 1.7.1 2.2-.2l.7-.8-2.2-1.5-.9 1c-1.2-.5-2.1-1.4-2.6-2.6l1-1-1.5-2.2-.9.7Z"></path>
+              </svg>
+              <span>+232 72 772 217</span>
+            </a>
+          </footer>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </main>
+    </div>
+
+    <div class="auth-overlay" id="auth-screen" hidden>
+      <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <a class="brand auth-brand" href="#" aria-label="LearnBuild"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>learn<span class="brand-light">build</span></span></a>
+        <p class="eyebrow">YOUR NEXT STEP STARTS HERE</p>
+        <h1 id="auth-title">Welcome to LearnBuild</h1>
+        <p class="welcome-subtitle" id="auth-description">Sign in to save your progress and keep building.</p>
+        <form id="auth-form">
+          <label id="display-name-field" hidden>Your name<input name="displayName" autocomplete="name" minlength="2" maxlength="60"></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128"><small>Use at least 6 characters.</small></label>
+          <p class="form-error" id="auth-error" role="alert"></p>
+          <button class="button button-dark auth-submit" type="submit">Sign in</button>
+        </form>
+        <button class="text-button continue-as-guest" id="continue-as-guest" type="button">Continue without an account</button>
+        <p class="auth-toggle-copy"><span id="auth-toggle-message">New to LearnBuild?</span> <button class="text-button" type="button" id="auth-toggle">Create an account</button></p>
+      </section>
+    </div>
+
+    <dialog class="project-dialog" id="project-dialog">
+      <form id="submission-form" method="dialog">
+        <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        <p class="eyebrow">SHOW WHAT YOU MADE</p>
+        <h2 id="submission-title">Submit your project</h2>
+        <p class="welcome-subtitle" id="submission-brief"></p>
+        <label>What did you build?<textarea name="description" rows="4" minlength="10" maxlength="2000" required></textarea></label>
+        <label>Project or repository URL (optional)<input name="repositoryUrl" type="url" maxlength="500" placeholder="https://..."></label>
+        <label>Milestones completed<select name="milestonesCompleted" required></select></label>
+        <label>Portfolio visibility<select name="visibility" required><option value="private">Private</option><option value="public">Public — anyone with your portfolio link</option></select></label>
+        <p class="form-error" id="submission-error" role="alert"></p>
+        <button class="button button-dark" type="submit">Save submission</button>
+      </form>
+    </dialog>
+    <template id="course-note-template">
+      <section class="course-note">
+        <p class="eyebrow">COURSE NOTE</p>
+        <p class="course-note-copy"></p>
+        <a class="course-note-source" href="#" target="_blank" rel="noopener noreferrer">Official reference ↗</a>
+      </section>
+    </template>
+    <template id="lesson-notes-template">
+      <section class="lesson-notes" aria-labelledby="lesson-notes-title">
+        <h2 id="lesson-notes-title">Study notes</h2>
+        <div class="lesson-note-paragraphs"></div>
+      </section>
+    </template>
+  </body>
+</html>
