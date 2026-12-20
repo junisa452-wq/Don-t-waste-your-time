@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+  <title>Designing for the web</title>
+  <desc>A designer reviews an interface sketch with a visible keyboard focus ring and flexible layouts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1f0f1"/><stop offset="1" stop-color="#b8d9d8"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#456c70" flood-opacity=".17"/></filter>
+  </defs>
+  <rect width="640" height="300" rx="22" fill="url(#bg)"/>
+  <circle cx="87" cy="63" r="42" fill="#fff" opacity=".32"/><path d="M58 242c45-44 91-44 137 0" fill="none" stroke="#85b5b4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M73 260h170" stroke="#67999b" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <path d="M103 250v-45c0-23 17-37 40-37s40 14 40 37v45Z" fill="#397c78"/>
+  <path d="m113 190 29 22 27-22 14 21-34 25-37-25Z" fill="#61a09a"/>
+  <path d="M169 193 212 211" fill="none" stroke="#397c78" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="217" cy="213" r="8" fill="#e1ae88"/>
+  <rect x="132" y="150" width="22" height="23" rx="8" fill="#e1ae88"/>
+  <circle cx="143" cy="125" r="27" fill="#edbc96"/>
+  <path d="M116 124c0-25 12-39 31-39 18 0 29 14 25 35l-4 10-7-17-18-7-16 10-3 15Z" fill="#383735"/>
+  <circle cx="134" cy="128" r="2" fill="#34312f"/><circle cx="152" cy="128" r="2" fill="#34312f"/>
+  <path d="M136 140q8 6 15 0" fill="none" stroke="#ae755a" stroke-width="2" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="236" y="36" width="340" height="229" rx="18" fill="#fff"/>
+    <rect x="236" y="36" width="340" height="36" rx="18" fill="#e8f2f1"/>
+    <path d="M236 55v17h340V55" fill="#e8f2f1"/>
+    <circle cx="256" cy="54" r="4" fill="#d99583"/><circle cx="271" cy="54" r="4" fill="#e4c36c"/><circle cx="286" cy="54" r="4" fill="#8db7a1"/>
+    <rect x="255" y="91" width="120" height="12" rx="6" fill="#3c6870"/>
+    <rect x="255" y="113" width="186" height="7" rx="3.5" fill="#c8dcd9"/>
+    <rect x="255" y="127" width="151" height="7" rx="3.5" fill="#d5e5e2"/>
+    <rect x="255" y="151" width="82" height="26" rx="8" fill="#356b70"/>
+    <rect x="250" y="146" width="92" height="36" rx="11" fill="none" stroke="#8faeda" stroke-width="3"/>
+    <rect x="255" y="193" width="89" height="49" rx="8" fill="#e8f2f1"/>
+    <rect x="353" y="193" width="89" height="49" rx="8" fill="#e8f2f1"/>
+    <rect x="451" y="91" width="104" height="151" rx="10" fill="#f4f8f6"/>
+    <rect x="464" y="104" width="78" height="39" rx="6" fill="#b7d7d1"/>
+    <rect x="464" y="152" width="78" height="7" rx="3.5" fill="#a3c6c1"/>
+    <rect x="464" y="166" width="57" height="6" rx="3" fill="#d3e2df"/>
+    <rect x="464" y="182" width="61" height="21" rx="7" fill="#e6c978"/>
+  </g>
+  <path d="m155 126 36 36m-36 0 36-36" stroke="#60989a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>

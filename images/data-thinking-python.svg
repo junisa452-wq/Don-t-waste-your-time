@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+  <title>Data thinking with Python</title>
+  <desc>A learner studies a data dashboard with a labeled bar chart, a trend line, and a magnifying glass.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0df"/><stop offset="1" stop-color="#f0ccb2"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#8f674f" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="640" height="300" rx="22" fill="url(#bg)"/>
+  <circle cx="557" cy="45" r="55" fill="#fff" opacity=".24"/><circle cx="91" cy="267" r="57" fill="#dfa98b" opacity=".18"/>
+  <path d="M75 260h170" stroke="#bd8c70" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <path d="M103 250v-44c0-24 17-38 40-38s40 14 40 38v44Z" fill="#b97755"/>
+  <path d="m113 190 29 22 27-22 14 21-34 25-37-25Z" fill="#d99a71"/>
+  <path d="M169 194 211 169" fill="none" stroke="#b97755" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="215" cy="166" r="8" fill="#b97755"/>
+  <rect x="132" y="150" width="22" height="23" rx="8" fill="#b97755"/>
+  <circle cx="143" cy="125" r="27" fill="#c98762"/>
+  <path d="M116 124c0-25 12-39 31-39 18 0 29 14 25 35l-4 10-7-17-18-7-16 10-3 15Z" fill="#4a342d"/>
+  <circle cx="134" cy="128" r="2" fill="#342b27"/><circle cx="152" cy="128" r="2" fill="#342b27"/>
+  <path d="M136 140q8 6 15 0" fill="none" stroke="#915d48" stroke-width="2" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="235" y="36" width="344" height="229" rx="17" fill="#fffaf5"/>
+    <text x="259" y="69" fill="#725845" font-family="Arial,sans-serif" font-size="13" font-weight="700">A WEEK IN DATA</text>
+    <rect x="259" y="83" width="97" height="7" rx="3.5" fill="#ead7c9"/>
+    <path d="M270 218V111M270 218h276" stroke="#cdb6a6" stroke-width="2"/>
+    <path d="M296 217v-38h26v38m24 0v-65h26v65m24 0v-93h26v93m24 0v-52h26v52m24 0v-76h26v76" fill="#e8b48f"/>
+    <path d="m293 158 57-20 50 12 51-42 52 16" fill="none" stroke="#6e9a76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="293" cy="158" r="5" fill="#fff" stroke="#6e9a76" stroke-width="3"/><circle cx="350" cy="138" r="5" fill="#fff" stroke="#6e9a76" stroke-width="3"/>
+    <circle cx="400" cy="150" r="5" fill="#fff" stroke="#6e9a76" stroke-width="3"/><circle cx="451" cy="108" r="5" fill="#fff" stroke="#6e9a76" stroke-width="3"/>
+    <circle cx="503" cy="124" r="5" fill="#fff" stroke="#6e9a76" stroke-width="3"/>
+  </g>
+  <circle cx="159" cy="133" r="38" fill="#fffaf5" stroke="#bd8a6c" stroke-width="8"/>
+  <path d="m186 161 36 37" stroke="#bd8a6c" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="159" cy="133" r="18" fill="#f4d5ba"/><circle cx="152" cy="127" r="4" fill="#c28c6e"/><circle cx="168" cy="139" r="5" fill="#7fa17a"/>
+</svg>
