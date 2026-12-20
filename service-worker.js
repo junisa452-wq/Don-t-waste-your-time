@@ -3,21 +3,21 @@
 const CACHE_NAME = 'learnbuild-offline-v1';
 const CACHE_PREFIX = 'learnbuild-offline-';
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/offline-auth.js',
-  '/study-notes.js',
-  '/course-catalog.js',
-  '/app.js',
-  '/images/html-css-foundations.svg',
-  '/images/javascript-for-beginners.svg',
-  '/images/python-problem-solving.svg',
-  '/images/data-thinking-python.svg',
-  '/images/designing-for-the-web.svg',
-  '/images/ai-concepts-clearly.svg',
+  './',
+  './index.html',
+  './styles.css',
+  './offline-auth.js',
+  './study-notes.js',
+  './course-catalog.js',
+  './app.js',
+  './images/html-css-foundations.svg',
+  './images/javascript-for-beginners.svg',
+  './images/python-problem-solving.svg',
+  './images/data-thinking-python.svg',
+  './images/designing-for-the-web.svg',
+  './images/ai-concepts-clearly.svg',
 ];
-const APP_PATHS = new Set(APP_SHELL);
+const APP_PATHS = new Set(APP_SHELL.map((asset) => new URL(asset, self.registration.scope).pathname));
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
