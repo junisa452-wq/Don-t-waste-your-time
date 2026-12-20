@@ -61,7 +61,7 @@ function element(tagName, className = '', text = '') {
 
 function courseImage(course, className, decorative = false) {
   const image = element('img', className);
-  image.src = `/images/${encodeURIComponent(course.slug)}.svg`;
+  image.src = `./images/${encodeURIComponent(course.slug)}.svg`;
   image.alt = decorative ? '' : COURSE_IMAGE_ALT[course.slug] || `${course.title} course illustration`;
   image.loading = 'lazy';
   image.decoding = 'async';
@@ -1686,7 +1686,7 @@ async function initialize() {
 }
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js').catch((error) => {
+  navigator.serviceWorker.register('service-worker.js').catch((error) => {
     console.error('LearnBuild could not enable offline page caching.', error);
   });
 }
