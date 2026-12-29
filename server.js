@@ -1432,6 +1432,9 @@ async function createApplication(options = {}) {
       '/images/data-thinking-python.svg': 'images/data-thinking-python.svg',
       '/images/designing-for-the-web.svg': 'images/designing-for-the-web.svg',
       '/images/ai-concepts-clearly.svg': 'images/ai-concepts-clearly.svg',
+      '/images/git-github-collaboration.svg': 'images/git-github-collaboration.svg',
+      '/images/sql-data-essentials.svg': 'images/sql-data-essentials.svg',
+      '/images/typescript-for-web-apps.svg': 'images/typescript-for-web-apps.svg',
     };
     const file = fileMap[pathname];
     if (!file) return false;

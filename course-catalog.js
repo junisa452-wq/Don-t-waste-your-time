@@ -386,6 +386,198 @@ const CATALOG = [
       milestones: ['Describe the use case', 'Identify an evaluation question', 'Explain safeguards and limitations'],
     },
   },
+  {
+    slug: 'git-github-collaboration',
+    title: 'Git & GitHub Collaboration',
+    category: 'programming',
+    level: 'Beginner',
+    estimatedMinutes: 210,
+    description: 'Track changes, create branches, and collaborate safely on a shared project.',
+    outcomes: ['Use Git snapshots and history', 'Create and merge branches', 'Review and share work on GitHub'],
+    lessons: [
+      {
+        title: 'Create a reliable project history',
+        summary: 'Use status, add, and commit to record meaningful changes.',
+        content: [
+          ['heading', 'A commit is a meaningful snapshot'],
+          ['paragraph', 'Git tracks a project as a sequence of snapshots. Use a status check to see what changed, stage only the intended files, and commit a focused unit of work.'],
+          ['code', 'git status\ngit add index.html\ngit commit -m "Add responsive page header"'],
+          ['paragraph', 'Write commit messages that describe the result, not the act of saving. Keep each commit small enough to review and undo.'],
+        ],
+        exercise: {
+          prompt: 'What does git add do?',
+          options: ['Stages selected changes for the next commit', 'Deletes the working files', 'Uploads commits to GitHub'],
+          answer: 0,
+          explanation: 'git add places selected changes into the staging area.',
+        },
+      },
+      {
+        title: 'Work safely on branches',
+        summary: 'Isolate new work and merge it when it is ready.',
+        content: [
+          ['heading', 'Branches organize parallel work'],
+          ['paragraph', 'A branch gives a line of work an independent history. Create a branch for a feature, make commits, and switch only after the working tree is safe.'],
+          ['code', 'git switch -c feature/course-card\ngit add .\ngit commit -m "Build course card"'],
+          ['paragraph', 'Before merging, review the branch diff and test the result. Resolve conflicts by preserving the intended behavior from both sides.'],
+        ],
+        exercise: {
+          prompt: 'Why is a feature branch useful?',
+          options: ['It isolates work until it is ready', 'It prevents every merge conflict', 'It replaces project backups'],
+          answer: 0,
+          explanation: 'A branch lets work progress independently from the main line.',
+        },
+      },
+      {
+        title: 'Collaborate through pull requests',
+        summary: 'Share changes, request review, and resolve feedback.',
+        content: [
+          ['heading', 'Review before merging'],
+          ['paragraph', 'Push a branch to GitHub, open a pull request, and describe the problem, the change, and how to verify it. Reviewers can leave questions or line-specific suggestions.'],
+          ['code', 'git push -u origin feature/course-card'],
+          ['paragraph', 'Keep pull requests focused, respond to feedback, and rerun tests after changes. Do not commit secrets or credentials.'],
+        ],
+        exercise: {
+          prompt: 'What is the purpose of a pull request review?',
+          options: ['Inspect and improve changes before merge', 'Erase branch history', 'Automatically publish every commit'],
+          answer: 0,
+          explanation: 'A review gives teammates a chance to inspect and improve proposed changes.',
+        },
+      },
+    ],
+    project: {
+      title: 'Collaborative course page',
+      brief: 'Create a small course page in a branch, open a pull request, review changes, and merge the result.',
+      milestones: ['Create and use a feature branch', 'Commit focused changes', 'Write and review a pull request'],
+    },
+  },
+  {
+    slug: 'sql-data-essentials',
+    title: 'SQL Data Essentials',
+    category: 'data',
+    level: 'Beginner',
+    estimatedMinutes: 240,
+    description: 'Query tables, join useful records, and summarize data with clear SQL.',
+    outcomes: ['Filter and sort rows', 'Join related tables', 'Aggregate and explain results'],
+    lessons: [
+      {
+        title: 'Retrieve and filter rows',
+        summary: 'Use SELECT, WHERE, and ORDER BY to answer a focused question.',
+        content: [
+          ['heading', 'Describe the rows you need'],
+          ['paragraph', 'SELECT names the columns to return, FROM names the table, and WHERE filters rows. A query should state the result clearly enough to test.'],
+          ['code', 'SELECT title, level\nFROM courses\nWHERE category = \'web\'\nORDER BY title;'],
+          ['paragraph', 'Filter with parameterized queries in applications instead of inserting user input into SQL strings.'],
+        ],
+        exercise: {
+          prompt: 'Which clause restricts rows before they are returned?',
+          options: ['WHERE', 'ORDER BY', 'SELECT'],
+          answer: 0,
+          explanation: 'WHERE applies row-level conditions.',
+        },
+      },
+      {
+        title: 'Join related information',
+        summary: 'Combine rows using shared keys and the right join type.',
+        content: [
+          ['heading', 'Relationships become joins'],
+          ['paragraph', 'An inner join keeps matches between tables. A left join keeps all rows from the first table and adds matching rows from the second when available.'],
+          ['code', 'SELECT users.name, orders.total\nFROM users\nLEFT JOIN orders ON orders.user_id = users.id;'],
+          ['paragraph', 'Join on stable identifiers and inspect duplicate keys because they can increase result row counts.'],
+        ],
+        exercise: {
+          prompt: 'Which join keeps every row from the left table?',
+          options: ['LEFT JOIN', 'INNER JOIN', 'CROSS JOIN'],
+          answer: 0,
+          explanation: 'A left join preserves left-table rows even when no right-table match exists.',
+        },
+      },
+      {
+        title: 'Summarize with aggregates',
+        summary: 'Count, group, and compare values without losing context.',
+        content: [
+          ['heading', 'Aggregate selected groups'],
+          ['paragraph', 'COUNT, SUM, AVG, MIN, and MAX summarize values. GROUP BY creates one result per group, and HAVING filters grouped results.'],
+          ['code', 'SELECT category, COUNT(*) AS course_count\nFROM courses\nGROUP BY category\nORDER BY course_count DESC;'],
+          ['paragraph', 'Explain the grain of a result: one row might represent a course, a user, or a country-month.'],
+        ],
+        exercise: {
+          prompt: 'What does HAVING filter?',
+          options: ['Grouped aggregate results', 'Individual table columns', 'Database permissions'],
+          answer: 0,
+          explanation: 'HAVING applies conditions after aggregation.',
+        },
+      },
+    ],
+    project: {
+      title: 'Learning dashboard database',
+      brief: 'Design a small set of related tables and answer learner progress questions with SQL.',
+      milestones: ['Define tables and keys', 'Write filtering queries', 'Summarize course and progress data'],
+    },
+  },
+  {
+    slug: 'typescript-for-web-apps',
+    title: 'TypeScript for Web Apps',
+    category: 'programming',
+    level: 'Intermediate',
+    estimatedMinutes: 270,
+    description: 'Describe JavaScript values precisely and catch errors before your app runs.',
+    outcomes: ['Add useful type annotations', 'Model objects and unions', 'Type safe DOM interactions'],
+    lessons: [
+      {
+        title: 'Type values and functions',
+        summary: 'Describe inputs and outputs so intent is visible.',
+        content: [
+          ['heading', 'Types document a boundary'],
+          ['paragraph', 'TypeScript annotations describe the values a function accepts and returns. Start with public function boundaries, then let inference remove repetitive annotations.'],
+          ['code', 'function greet(name: string): string {\n  return `Hello, ${name}!`;\n}'],
+          ['paragraph', 'Avoid any unless a genuinely unknown value has been isolated and checked.'],
+        ],
+        exercise: {
+          prompt: 'What is the purpose of a return type annotation?',
+          options: ['Describe the value a function returns', 'Change the runtime return value', 'Disable JavaScript validation'],
+          answer: 0,
+          explanation: 'A return type documents the expected result and enables static checks.',
+        },
+      },
+      {
+        title: 'Model data with interfaces',
+        summary: 'Represent records, optional fields, and repeated values.',
+        content: [
+          ['heading', 'Give application data a shape'],
+          ['paragraph', 'Interfaces and type aliases describe objects. Use optional properties for fields that may be absent and unions when a value has a small set of valid forms.'],
+          ['code', 'type CourseStatus = "draft" | "published";\ninterface Course {\n  title: string;\n  status: CourseStatus;\n  publishedAt?: string;\n}'],
+          ['paragraph', 'Model facts that should be true, not every property a backend happens to send.'],
+        ],
+        exercise: {
+          prompt: 'What does a union such a "draft" | "published" express?',
+          options: ['The value may be either named string', 'The value can be any string', 'The property must be missing'],
+          answer: 0,
+          explanation: 'The union restricts the value to the listed alternatives.',
+        },
+      },
+      {
+        title: 'Handle uncertain DOM values',
+        summary: 'Narrow element and API results before using them.',
+        content: [
+          ['heading', 'The DOM may not contain an element'],
+          ['paragraph', 'DOM lookup methods often return null. Check for the element before reading or updating it, and use a specific element type when the markup guarantees it.'],
+          ['code', 'const button = document.querySelector<HTMLButtonElement>("#save");\nif (!button) throw new Error("Save button missing");\nbutton.disabled = true;'],
+          ['paragraph', 'Runtime checks remain necessary even when TypeScript types look correct.'],
+        ],
+        exercise: {
+          prompt: 'Why can document.querySelector return null?',
+          options: ['The page may not contain a matching element', 'The selector is always invalid', 'TypeScript converts HTML to text'],
+          answer: 0,
+          explanation: 'DOM lookup can find no matching element, so null is a valid result.',
+        },
+      },
+    ],
+    project: {
+      title: 'Type-safe course catalog',
+      brief: 'Convert a course catalog interaction to TypeScript and model course, lesson, and progress data.',
+      milestones: ['Define the application types', 'Type DOM and event handlers', 'Check the project with the compiler'],
+    },
+  },
 ];
 
 const COURSE_NOTES = {
@@ -395,6 +587,9 @@ const COURSE_NOTES = {
   'data-thinking-python': 'Keep the question, data source, units, and limitations beside every summary you share.',
   'designing-for-the-web': 'Review hierarchy, responsive layout, and keyboard access together as one complete experience.',
   'ai-concepts-clearly': 'Treat model output as a prediction that needs context, verification, and human accountability.',
+  'git-github-collaboration': 'Keep commits focused, branches isolated, and review changes before they merge.',
+  'sql-data-essentials': 'Define the question and row grain before choosing filters, joins, and aggregates.',
+  'typescript-for-web-apps': 'Type application boundaries, narrow uncertain values, and keep runtime checks alongside static types.',
 };
 
 const LESSON_VISUALS = {
@@ -540,6 +735,78 @@ const LESSON_VISUALS = {
       ['Understand the use case', 'Consider data, people, and possible harms.'],
       ['Set safeguards', 'Protect privacy and define human oversight.'],
       ['Monitor and respond', 'Review outcomes and correct failures.'],
+    ],
+  },
+  'git-github-collaboration-lesson-1': {
+    title: 'Build a clear commit history',
+    steps: [
+      ['Inspect the working tree', 'Check which files changed and why.'],
+      ['Stage the intended changes', 'Add only the work for this snapshot.'],
+      ['Commit with purpose', 'Write a useful result-focused message.'],
+    ],
+  },
+  'git-github-collaboration-lesson-2': {
+    title: 'Move work between branches',
+    steps: [
+      ['Create an isolated branch', 'Keep feature work separate from main.'],
+      ['Review and test the diff', 'Check behavior before merging.'],
+      ['Resolve conflicts deliberately', 'Preserve both intended changes safely.'],
+    ],
+  },
+  'git-github-collaboration-lesson-3': {
+    title: 'Review changes together',
+    steps: [
+      ['Push the feature branch', 'Share it for a structured review.'],
+      ['Describe and discuss the PR', 'Explain purpose and verification.'],
+      ['Merge only after checks', 'Keep the shared branch healthy.'],
+    ],
+  },
+  'sql-data-essentials-lesson-1': {
+    title: 'Write a focused query',
+    steps: [
+      ['Choose the result columns', 'Define what a row will contain.'],
+      ['Filter the source rows', 'Apply the question with WHERE.'],
+      ['Make the order explicit', 'Use ORDER BY and inspect results.'],
+    ],
+  },
+  'sql-data-essentials-lesson-2': {
+    title: 'Combine related tables',
+    steps: [
+      ['Find the shared key', 'Name the relationship clearly.'],
+      ['Choose a join type', 'Keep all or only matching rows deliberately.'],
+      ['Check the row count', 'Watch for unexpected duplicate matches.'],
+    ],
+  },
+  'sql-data-essentials-lesson-3': {
+    title: 'Explain an aggregate',
+    steps: [
+      ['Choose the aggregate', 'Count, sum, average, or find extremes.'],
+      ['Define the groups', 'Use GROUP BY to set the result grain.'],
+      ['Filter grouped values', 'Use HAVING and preserve context.'],
+    ],
+  },
+  'typescript-for-web-apps-lesson-1': {
+    title: 'Describe value boundaries',
+    steps: [
+      ['Annotate public inputs', 'Make accepted values visible.'],
+      ['Annotate useful outputs', 'Document what callers receive.'],
+      ['Let inference fill repetition', 'Keep only valuable annotations.'],
+    ],
+  },
+  'typescript-for-web-apps-lesson-2': {
+    title: 'Model application records',
+    steps: [
+      ['Name the fields', 'Describe stable application data.'],
+      ['Represent missing values', 'Use optional properties deliberately.'],
+      ['Constrain alternatives', 'Use unions for known states.'],
+    ],
+  },
+  'typescript-for-web-apps-lesson-3': {
+    title: 'Narrow uncertain values safely',
+    steps: [
+      ['Check null and unknown', 'Do not assume browser or API data exists.'],
+      ['Narrow to a specific type', 'Use guards and element generics.'],
+      ['Keep runtime fallbacks', 'Provide a clear error or safe state.'],
     ],
   },
 };

@@ -42,6 +42,9 @@ const COURSE_SOURCE_LINKS = {
   'data-thinking-python': 'https://www.kaggle.com/learn/intro-to-programming',
   'designing-for-the-web': 'https://www.w3.org/WAI/fundamentals/accessibility-intro/',
   'ai-concepts-clearly': 'https://developers.google.com/machine-learning/crash-course',
+  'git-github-collaboration': 'https://docs.github.com/en/get-started',
+  'sql-data-essentials': 'https://www.sqlite.org/lang.html',
+  'typescript-for-web-apps': 'https://www.typescriptlang.org/docs/',
 };
 const COURSE_IMAGE_ALT = {
   'html-css-foundations': 'A learner building a semantic web page in a browser.',
@@ -50,6 +53,9 @@ const COURSE_IMAGE_ALT = {
   'data-thinking-python': 'A learner studying a chart and data trends.',
   'designing-for-the-web': 'A designer reviewing a web layout and keyboard focus.',
   'ai-concepts-clearly': 'A learner reviewing how examples pass through an AI model into a prediction.',
+  'git-github-collaboration': 'A learner comparing Git branches and a pull request.',
+  'sql-data-essentials': 'A learner reviewing database rows, joins, and a data table.',
+  'typescript-for-web-apps': 'A learner checking typed TypeScript code beside a web application.',
 };
 
 function element(tagName, className = '', text = '') {
@@ -270,7 +276,7 @@ function updateDashboard(dashboard) {
     $('.feature-copy .button').dataset.courseSlug = activeCourse.slug;
   } else {
     setText($('#feature-title'), 'Choose your first course');
-    $('.feature-copy p').textContent = 'Start with a practical path and build your skills one lesson at a time.';
+    $('.feature-copy p').textContent = 'Start with a practical path, read clear explanations, complete short exercises, and build confidence one lesson at a time.';
     $('.feature-tag').lastChild.textContent = ' YOUR NEXT STEP';
     setText($('#path-progress'), '0');
     $('#path-progress-bar').style.width = '0%';
